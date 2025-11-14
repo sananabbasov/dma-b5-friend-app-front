@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>Sualı seç</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="gradient-bg">
+
+<div class="container py-5">
+    <div class="col-lg-7 mx-auto glass-card p-5">
+
+        <h3 class="fw-bold title mb-4">Sualını Seç</h3>
+
+        <!-- Modern radio options -->
+        <div class="option-box">
+            <input type="radio" name="question" value="Ən çox sevdiyim rəng nədir?" checked>
+            <label>Ən çox sevdiyim rəng nədir?</label>
+        </div>
+
+        <div class="option-box">
+            <input type="radio" name="question" value="Ən çox sevdiyim yemək nədir?">
+            <label>Ən çox sevdiyim yemək nədir?</label>
+        </div>
+
+        <div class="option-box">
+            <input type="radio" name="question" value="Ən çox getmək istədiyim ölkə hansıdır?">
+            <label>Ən çox getmək istədiyim ölkə hansıdır?</label>
+        </div>
+
+        <div class="option-box mb-4">
+            <input type="radio" name="question" value="Ən yaxın dostum kimdir?">
+            <label>Ən yaxın dostum kimdir?</label>
+        </div>
+
+        <h6 class="fw-semibold">Öz sualını yaz (opsional):</h6>
+        <input type="text" id="customQuestion" class="form-control modern-input mb-4" placeholder="Öz sualın...">
+
+        <button class="btn modern-btn w-100" onclick="nextStep()">Davam et</button>
+
+    </div>
+</div>
+
+<script>
+function nextStep() {
+    const selected = document.querySelector('input[name="question"]:checked').value;
+    const custom = document.getElementById("customQuestion").value.trim();
+    const question = custom || selected;
+
+    localStorage.setItem("question", question);
+    window.location.href = "share.html";
+}
+</script>
+
+</body>
+</html>
